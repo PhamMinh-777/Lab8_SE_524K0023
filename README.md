@@ -2,7 +2,7 @@
 
 # SchoolAppCoreRazor
 
-**Ứng dụng web quản lý dữ liệu trường học được xây dựng bằng ASP.NET Core Razor Pages và Entity Framework Core.**
+**A school management web application built with ASP.NET Core Razor Pages and Entity Framework Core.**
 
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-Razor%20Pages-512BD4?logo=dotnet&logoColor=white)](https://learn.microsoft.com/aspnet/core/razor-pages/)
@@ -12,33 +12,33 @@
 
 ---
 
-## Giới thiệu
+## Overview
 
-`SchoolAppCoreRazor` là dự án quản lý thông tin trường học với giao diện Razor Pages. Ứng dụng sử dụng Entity Framework Core để làm việc với SQL Server và tổ chức dữ liệu quanh các đối tượng như sinh viên, giảng viên, khóa học, khoa và đăng ký học.
+`SchoolAppCoreRazor` is a school information management application with a Razor Pages interface. The application uses Entity Framework Core to work with SQL Server and organizes data around entities such as students, instructors, courses, departments, and enrollments.
 
-## Tính năng
+## Features
 
-- Các trang quản lý sinh viên, giảng viên, khóa học, khoa và đăng ký học.
-- Kết nối SQL Server thông qua Entity Framework Core.
-- Giao diện được xây dựng bằng ASP.NET Core Razor Pages.
-- Tự tạo cơ sở dữ liệu khi ứng dụng khởi chạy lần đầu nếu cơ sở dữ liệu chưa tồn tại.
+- Management pages for students, instructors, courses, departments, and enrollments.
+- SQL Server integration through Entity Framework Core.
+- User interface built with ASP.NET Core Razor Pages.
+- Automatic database creation when the application starts for the first time and the database does not exist.
 
-## Công nghệ
+## Technology Stack
 
-- C# và ASP.NET Core Razor Pages
+- C# and ASP.NET Core Razor Pages
 - .NET 10
 - Entity Framework Core 10
 - SQL Server
-- HTML, CSS và JavaScript
+- HTML, CSS, and JavaScript
 
-## Bắt đầu
+## Getting Started
 
-### Yêu cầu
+### Requirements
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-- SQL Server hoặc SQL Server LocalDB
+- SQL Server or SQL Server LocalDB
 
-### Cài đặt và chạy
+### Installation and Running
 
 ```bash
 git clone https://github.com/PhamMinh-777/Lab8_SE_524K0023.git
@@ -47,11 +47,11 @@ dotnet restore
 dotnet run
 ```
 
-Mở địa chỉ được hiển thị trong terminal (thường là `https://localhost:xxxx`) bằng trình duyệt.
+Open the address displayed in the terminal (usually `https://localhost:xxxx`) in a browser.
 
-### Cấu hình cơ sở dữ liệu
+### Database Configuration
 
-Chuỗi kết nối `SchoolDBConnectionString` được khai báo trong `appsettings.json`. Cấu hình hiện tại dùng SQL Server LocalDB:
+The `SchoolDBConnectionString` connection string is declared in `appsettings.json`. The current configuration uses SQL Server LocalDB:
 
 ```json
 {
@@ -61,30 +61,30 @@ Chuỗi kết nối `SchoolDBConnectionString` được khai báo trong `appsett
 }
 ```
 
-Nếu dùng SQL Server khác, hãy thay giá trị chuỗi kết nối cho phù hợp. Không đưa thông tin xác thực hoặc bí mật môi trường triển khai vào Git; hãy dùng User Secrets hoặc biến môi trường.
+If you use another SQL Server instance, update the connection string accordingly. Do not commit credentials or deployment secrets to Git; use User Secrets or environment variables instead.
 
-> Ứng dụng gọi `EnsureCreatedAsync()` khi khởi động để tạo cơ sở dữ liệu nếu chưa có. Với dự án cần quản lý thay đổi schema lâu dài, hãy cân nhắc dùng Entity Framework Core migrations.
+> The application calls `EnsureCreatedAsync()` during startup to create the database if it does not exist. For projects that require long-term schema change management, consider using Entity Framework Core migrations.
 
-## Cấu trúc dự án
+## Project Structure
 
 ```text
 .
-├── Models/          # Các model và SchoolContext
-├── Pages/           # Razor Pages cho các chức năng của ứng dụng
+├── Models/          # Domain models and SchoolContext
+├── Pages/           # Razor Pages for application features
 │   ├── Courses/
 │   ├── Departments/
 │   ├── Enrollments/
 │   ├── Instructors/
 │   └── Students/
-├── wwwroot/         # Tài nguyên tĩnh
-├── Program.cs       # Đăng ký dịch vụ và cấu hình ứng dụng
-└── appsettings.json # Cấu hình ứng dụng và chuỗi kết nối
+├── wwwroot/         # Static assets
+├── Program.cs       # Service registration and application configuration
+└── appsettings.json # Application configuration and connection string
 ```
 
-## Đóng góp
+## Contributing
 
-Bạn có thể tạo issue để báo lỗi hoặc đề xuất tính năng. Khi gửi pull request, vui lòng mô tả thay đổi và cách kiểm tra.
+You can create an issue to report bugs or suggest features. When submitting a pull request, please describe the changes and how they were tested.
 
-## Giấy phép
+## License
 
-Kho lưu trữ hiện chưa nêu giấy phép. Hãy bổ sung tệp `LICENSE` nếu dự án được phát hành theo một giấy phép cụ thể.
+This repository does not currently specify a license. Add a `LICENSE` file if the project should be distributed under a specific license.
