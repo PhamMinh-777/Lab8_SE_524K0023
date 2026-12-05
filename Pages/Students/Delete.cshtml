@@ -1,0 +1,5 @@
+@page "{id:int}"
+@model SchoolAppCoreRazor.Pages.Students.DeleteModel
+@{ ViewData["Title"] = "Delete Student"; }
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<h1>Delete Student</h1><p class="text-danger">Are you sure you want to delete this record?</p><dl class="row"><dt class="col-sm-3">LastName</dt><dd class="col-sm-9">@Model.Item!.LastName</dd><dt class="col-sm-3">FirstName</dt><dd class="col-sm-9">@Model.Item!.FirstName</dd><dt class="col-sm-3">EnrollmentDate</dt><dd class="col-sm-9">@Model.Item!.EnrollmentDate</dd></dl><form method="post"><input type="hidden" asp-for="Item.StudentID" /><button type="submit" class="btn btn-danger">Delete</button> <a asp-page="Index" class="btn btn-outline-secondary">Cancel</a></form>
